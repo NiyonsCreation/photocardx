@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhotocardX — বাংলা ফটোকার্ড জেনারেটর</title>
+<meta name="description" content="যেকোনো নিউজ বা ভিডিও লিংক দিন — মুহূর্তে প্রিমিয়াম ফটোকার্ড, সোশ্যাল পোস্ট ও হ্যাশট্যাগ। সম্পূর্ণ ফ্রি।">
+<meta name="theme-color" content="#4f46e5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@100;300;400;500;600;700;800;900&family=Noto+Serif+Bengali:wght@100;300;400;500;600;700;800;900&family=Baloo+Da+2:wght@400;500;600;700;800&family=Anek+Bangla:wght@100;200;300;400;500;600;700;800&family=Tiro+Bangla&family=Galada&family=Atma:wght@300;400;500;600;700&family=Mina:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#6366f1;--b:#ec4899;--bg:#0b1020;--c:#ffffff12;--bd:#ffffff24}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:#e8ebff;min-height:100vh;overflow-x:hidden}
+.bl{position:fixed;width:44vmax;height:44vmax;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;animation:fl 14s ease-in-out infinite alternate}
+.b1{background:var(--a);top:-15vmax;left:-10vmax}.b2{background:var(--b);bottom:-18vmax;right:-12vmax;animation-delay:-6s}
+@keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes sh{to{background-position:200%}}
+header{text-align:center;padding:34px 16px 10px;animation:up .8s both}
+h1{font-size:clamp(32px,7vw,56px);font-weight:700;background:linear-gradient(90deg,#a5b4fc,#f9a8d4,#fde68a,#a5b4fc);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+header p{opacity:.8;margin-top:4px}
+.w{max-width:1100px;margin:auto;padding:12px 14px 100px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.w{grid-template-columns:minmax(0,1fr) 420px}}
+.g{background:var(--c);border:1px solid var(--bd);border-radius:18px;padding:16px;backdrop-filter:blur(14px);transition:.3s;animation:up .7s both}
+.g:hover{border-color:#818cf8aa;box-shadow:0 10px 40px #6366f133}
+.full{grid-column:1/-1}
+h2{font-size:17px;margin-bottom:8px}
+input,textarea,select{width:100%;background:#0006;border:1px solid var(--bd);border-radius:12px;color:#fff;padding:11px 12px;font:inherit;margin:4px 0 10px;outline:0;transition:.2s}
+input[type=color]{padding:2px;height:44px}input[type=range]{padding:0;accent-color:var(--b)}
+input:focus,textarea:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px #6366f144}
+select option{background:#101733}
+label{font-size:13px;opacity:.75}
+.bt{position:relative;overflow:hidden;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--a),var(--b));transition:.25s;white-space:nowrap}
+.bt:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 24px #ec489955}
+.bt:active{transform:scale(.96)}
+.bt::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff6 50%,transparent 60%);transform:translateX(-120%);transition:.6s}
+.bt:hover::after{transform:translateX(120%)}
+.bt.ld{opacity:.6;pointer-events:none}
+.r{display:flex;gap:8px;align-items:flex-start}.r>*{flex:1}.r .bt{flex:0 0 auto}
+canvas{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 20px 60px #0008;margin:6px 0 12px}
+#tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;max-height:200px;overflow:auto;padding:4px}
+#tp b{aspect-ratio:1;border-radius:10px;cursor:pointer;border:2px solid transparent;transition:.2s;font-size:10px;display:grid;place-items:end center;color:#fff;padding-bottom:2px}
+#tp b:hover{transform:scale(1.14) rotate(-3deg)}#tp b.on{border-color:#fff;box-shadow:0 0 14px #fff6}
+.al button{background:#ffffff14;border:1px solid var(--bd);color:#fff;border-radius:10px;padding:8px;cursor:pointer;font:inherit;transition:.2s;flex:1}
+.al button:hover{background:#ffffff30}
+#so{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:12px}
+.sb{background:#0004;border:1px solid var(--bd);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;animation:up .5s both;transition:.25s}
+.sb:hover{transform:translateY(-3px);border-color:var(--b)}
+.sb p{white-space:pre-wrap;font-size:14px;line-height:1.6;flex:1;word-break:break-word}
+.sb .bt{padding:8px 12px;align-self:flex-start}
+#cf{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;font-size:26px;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;animation:pu 2.2s infinite;z-index:9;transition:.25s}
+#cf:hover{transform:scale(1.12) rotate(8deg)}
+@keyframes pu{0%{box-shadow:0 0 0 0 #ec489988}100%{box-shadow:0 0 0 20px #0000}}
+#cp{position:fixed;right:18px;bottom:88px;width:min(360px,calc(100vw - 36px));height:min(480px,68vh);display:flex;flex-direction:column;background:#101733f5;border:1px solid var(--bd);border-radius:18px;transform:translateY(20px) scale(.92);opacity:0;pointer-events:none;transition:.3s;z-index:9;overflow:hidden}
+#cp.open{transform:none;opacity:1;pointer-events:auto}
+#ch{padding:12px 14px;font-weight:700;background:linear-gradient(90deg,var(--a),var(--b))}
+#cm{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;white-space:pre-wrap;animation:up .3s}
+.m.u{align-self:flex-end;background:var(--a)}.m.a{background:#ffffff1a}
+#cp .r{padding:8px}#cp input{margin:0}
+#to{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#000d;padding:8px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;z-index:10}#to.s{opacity:1}
+html{scroll-behavior:smooth}h2{scroll-margin-top:70px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;backdrop-filter:blur(12px);background:#0b102099}nav a{color:#fff;text-decoration:none;padding:6px 16px;border-radius:20px;border:1px solid var(--bd);transition:.25s}nav a:hover{background:linear-gradient(90deg,var(--a),var(--b));transform:translateY(-2px);box-shadow:0 6px 18px #ec489944}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<i class="bl b1"></i><i class="bl b2"></i>
+<header><h1>PhotocardX</h1><p>যেকোনো নিউজ বা ভিডিও লিংক দিন — মুহূর্তে প্রিমিয়াম ফটোকার্ড ✨</p></header>
+<nav><a href="#">🎨 ফটোকার্ড</a><a href="#sp">📣 সোশ্যাল পোস্ট</a><a href="#tl">🧰 ফ্রি টুলস</a></nav>
+<div class="w">
+<section class="g">
+ <div class="r"><input id="u" placeholder="নিউজ / ভিডিও / যেকোনো লিংক পেস্ট করুন"><button class="bt" id="gb">কার্ড বানান</button></div>
+ <canvas id="cv"></canvas>
+ <div class="r"><button class="bt" id="dl">⬇ PNG ডাউনলোড</button><button class="bt" id="cc">📋 কপি ইমেজ</button></div>
+</section>
+<section class="g">
+ <h2>এডিট করুন</h2>
+ <label>শিরোনাম</label><textarea id="ti" rows="3" placeholder="শিরোনাম লিখুন বা লিংক থেকে আনুন"></textarea>
+ <div class="r"><div><label>ব্র্যান্ড</label><input id="br" value="PhotocardX"></div><div><label>সাইজ</label><select id="sz"></select></div></div>
+ <div class="r"><div><label>ফন্ট</label><select id="fo"></select></div><div><label>লেখার রং</label><input type="color" id="co" value="#ffffff"></div></div>
+ <label>ফন্ট সাইজ</label><input type="range" id="fs" min="36" max="120" value="72">
+ <div class="r al" style="margin-bottom:10px"><button data-a="left">⬅ বামে</button><button data-a="center">⬌ মাঝে</button><button data-a="right">ডানে ➡</button></div>
+ <label>নিজের ছবি</label><input type="file" id="iu" accept="image/*">
+ <label>লোগো (ডানদিকে উপরে বসবে)</label><input type="file" id="lg" accept="image/*">
+ <div class="r"><div><label>টেক্সট ইফেক্ট</label><select id="ef"><option value="shadow">ছায়া</option><option value="outline">আউটলাইন</option><option value="glow">গ্লো</option><option value="none">নেই</option></select></div><div><label>আজকের তারিখ</label><input type="checkbox" id="dt" style="width:24px;height:24px"></div></div>
+ <label>নিজের বাংলা ফন্ট (.ttf / .otf)</label><input type="file" id="fu" multiple accept=".ttf,.otf,.woff,.woff2">
+ <h2>৬০টি টেমপ্লেট</h2><div id="tp"></div>
+</section>
+<section class="g full">
+ <h2 id="sp">সোশ্যাল পোস্ট ও হ্যাশট্যাগ জেনারেটর</h2>
+ <div class="r"><input id="tp2" placeholder="টপিক বা নিউজ লিখুন (খালি রাখলে কার্ডের শিরোনাম)"><button class="bt" id="sg">পোস্ট বানান ✨</button></div>
+ <div id="so"></div>
+</section>
+<section class="g full" id="tl"><h2>🧰 ফ্রি টুলস</h2>
+<div class="r al" id="tb" style="margin-bottom:10px"><button data-t="q">QR কোড</button><button data-t="i">ইমেজ কম্প্রেস</button><button data-t="n">বাংলা সংখ্যা ও তারিখ</button><button data-t="c">অক্ষর কাউন্টার</button></div>
+<div class="tl" id="t-q"><div class="r"><input id="qi" placeholder="লিংক বা লেখা"><button class="bt" id="qb">QR বানান</button></div><canvas id="qc" style="max-width:260px"></canvas></div>
+<div class="tl" id="t-i" hidden><input type="file" id="ii" accept="image/*"><label>কোয়ালিটি <span id="qv">70</span>%</label><input type="range" id="iq" min="10" max="100" value="70"><select id="if"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select><button class="bt" id="ib">কম্প্রেস ও ডাউনলোড</button><p id="ip" style="margin-top:8px"></p></div>
+<div class="tl" id="t-n" hidden><textarea id="ni" rows="3" placeholder="যেকোনো লেখা"></textarea><div class="r"><button class="bt" id="n1">১২৩ → 123</button><button class="bt" id="n2">123 → ১২৩</button><button class="bt" id="n3">আজকের তারিখ</button></div><p id="no" style="margin-top:8px"></p></div>
+<div class="tl" id="t-c" hidden><textarea id="ci2" rows="4" placeholder="লেখা পেস্ট করুন"></textarea><p id="co2"></p></div>
+</section>
+</div>
+<div id="cp"><div id="ch">🤖 PhotocardX AI সহকারী</div><div id="cm"><div class="m a">নমস্কার! ক্যাপশন, হ্যাশট্যাগ বা কার্ডের আইডিয়া লাগলে জিজ্ঞেস করুন।</div></div><div class="r"><input id="ci" placeholder="মেসেজ লিখুন…"><button class="bt" id="cs">পাঠান</button></div></div>
+<button id="cf" aria-label="AI চ্যাট">💬</button><div id="to"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),cv=$('#cv'),S={t:0,im:null,al:'center',src:''};
+const FAM={'Hind Siliguri':[300,400,500,600,700],'Noto Sans Bengali':[100,300,400,500,600,700,800,900],'Noto Serif Bengali':[100,300,400,500,600,700,800,900],'Baloo Da 2':[400,500,600,700,800],'Anek Bangla':[100,200,300,400,500,600,700,800],'Tiro Bangla':[400],'Galada':[400],'Atma':[300,400,500,600,700],'Mina':[400,700]};
+const SZ={'1080x1080':[1080,1080],'1080x1350':[1080,1350],'1200x628':[1200,628],'1080x1920':[1080,1920]};
+const PAL=[['#4f46e5','#ec4899'],['#0ea5e9','#6366f1'],['#f97316','#e11d48'],['#10b981','#047857'],['#111827','#4b5563'],['#7c3aed','#db2777'],['#facc15','#b45309'],['#0f172a','#1e40af'],['#be123c','#7f1d1d'],['#14b8a6','#0369a1'],['#a855f7','#312e81'],['#f43f5e','#fb923c']];
+const LAY=['নিচে ওভারলে','উপরে ব্যান্ড','মাঝখানে','স্প্লিট','ফ্রেম'],T=[];
+PAL.forEach((p,i)=>LAY.forEach((l,j)=>T.push({n:l+' '+(i+1),p,l:j})));
+const addF=(l,v)=>$('#fo').add(new Option(l,v));
+Object.entries(FAM).forEach(([f,ws])=>ws.forEach(w=>addF(f+' · '+w,f+'|'+w)));$('#fo').value='Hind Siliguri|700';
+fetch('/fonts/fonts.json').then(r=>r.ok?r.json():[]).then(a=>a.forEach(async x=>{try{const ff=new FontFace(x.name,`url(/fonts/${x.file})`);await ff.load();document.fonts.add(ff);addF('★ '+x.name,x.name+'|400')}catch{}})).catch(()=>{});
+Object.keys(SZ).forEach(k=>$('#sz').add(new Option(k.replace('x','×'),k)));
+T.forEach((t,i)=>{const b=document.createElement('b');b.style.background=`linear-gradient(135deg,${t.p[0]},${t.p[1]})`;b.textContent=i+1;b.title=t.n;b.onclick=()=>{S.t=i;draw()};$('#tp').append(b)});
+const toast=m=>{const e=$('#to');e.textContent=m;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),2200)};
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+function cover(c,im,x,y,w,h){const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h)}
+function wrap(c,t,w){const o=[];let l='';for(const x of t.split(/\s+/)){const k=l?l+' '+x:x;if(c.measureText(k).width>w&&l){o.push(l);l=x}else l=k}l&&o.push(l);return o}
+async function draw(){
+ const[f,fw]=$('#fo').value.split('|');try{await document.fonts.load(`${fw} 40px "${f}"`,'অআক')}catch{}
+ [...$('#tp').children].forEach((e,i)=>e.classList.toggle('on',i==S.t));
+ const[W,H]=SZ[$('#sz').value],c=cv.getContext('2d'),t=T[S.t],[a,b]=t.p,L=t.l,p=W*.06,im=S.im;
+ cv.width=W;cv.height=H;
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H);
+ let r0,r1,mid=0;
+ const shade=(y,h,o)=>{const q=c.createLinearGradient(0,y,0,y+h);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,`rgba(0,0,0,${o})`);c.fillStyle=q;c.fillRect(0,y,W,h)};
+ if(L==0){im&&cover(c,im,0,0,W,H);shade(H*.3,H*.7,.92);r0=H*.45;r1=H-p*1.9}
+ if(L==1){im&&cover(c,im,0,H*.13,W,H*.53);c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,0,W,H*.13);r0=H*.69;r1=H-p*1.5;mid=1}
+ if(L==2){im&&cover(c,im,0,0,W,H);c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,0,W,H);r0=p;r1=H-p*1.9;mid=1}
+ if(L==3){im&&cover(c,im,0,0,W,H*.55);r0=H*.6;r1=H-p*1.9;mid=1}
+ if(L==4){c.fillStyle='#fff';rr(c,p,p,W-2*p,H*.5,28);c.fill();if(im){c.save();rr(c,p+10,p+10,W-2*p-20,H*.5-20,20);c.clip();cover(c,im,p+10,p+10,W-2*p-20,H*.5-20);c.restore()}r0=H*.6;r1=H-p*1.9;mid=1}
+ let fs=$('#fs').value*W/1080,ln;const tx=$('#ti').value.trim()||'এখানে আপনার শিরোনাম দেখাবে';
+ for(;;){c.font=`${fw} ${fs}px "${f}"`;ln=wrap(c,tx,W-2*p);if(ln.length*fs*1.4<=r1-r0||fs<22)break;fs-=3}
+ const bh=ln.length*fs*1.4,al=S.al,y=mid?r0+(r1-r0-bh)/2:r1-bh,x=al=='center'?W/2:al=='left'?p:W-p;
+ c.textAlign=al;c.textBaseline='top';
+ c.fillStyle=(L>=3)?'#fff':'#facc15';c.fillRect(al=='center'?W/2-40:al=='left'?p:W-p-80,y-fs*.5,80,8);
+ const ef=$('#ef').value;c.fillStyle=$('#co').value;c.shadowColor=ef=='glow'?'#fff':'rgba(0,0,0,.6)';c.shadowBlur=ef=='none'?0:ef=='glow'?30:14;c.lineJoin='round';c.lineWidth=fs*.14;c.strokeStyle='#000';
+ ln.forEach((s,i)=>{if(ef=='outline')c.strokeText(s,x,y+i*fs*1.4);c.fillText(s,x,y+i*fs*1.4)});
+ c.shadowBlur=0;c.textBaseline='alphabetic';c.fillStyle='#fff';c.globalAlpha=.92;c.font=`${fw} ${W*.034}px "${f}"`;
+ if(L==1){c.textAlign='center';c.fillText($('#br').value,W/2,H*.082)}else{c.textAlign='left';c.fillText($('#br').value,p,H-p*.8)}
+ c.textAlign='right';c.fillText(S.src,W-p,H-p*.8);
+ if($('#dt').checked)c.fillText(new Date().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}),W-p,H-p*.8-W*.045);
+ c.globalAlpha=1;
+ if(S.lg){const k=Math.min(W*.14/S.lg.width,W*.14/S.lg.height);c.drawImage(S.lg,W-p-S.lg.width*k,p*.6,S.lg.width*k,S.lg.height*k)}
+}
+function li(src){const i=new Image();i.onload=()=>{S.im=i;draw()};i.onerror=()=>toast('ছবি লোড হয়নি');i.src=src}
+$('#gb').onclick=async()=>{const u=$('#u').value.trim();if(!u)return toast('আগে লিংক দিন');const b=$('#gb');b.classList.add('ld');
+ try{const d=await(await fetch('/api/meta?url='+encodeURIComponent(u))).json();if(d.error)throw 0;
+  if(d.title)$('#ti').value=d.title;S.src=d.site||'';if(d.image)li('/api/meta?img='+encodeURIComponent(d.image));else{S.im=null;draw()};toast('কার্ড তৈরি ✓')}
+ catch{toast('লিংক থেকে তথ্য আনা যায়নি — হাতে শিরোনাম লিখুন')}b.classList.remove('ld')};
+$('#iu').onchange=e=>e.target.files[0]&&li(URL.createObjectURL(e.target.files[0]));
+$('#fu').onchange=async e=>{for(const f of e.target.files){const n='C'+Date.now()+Math.random().toString(36).slice(2,5),ff=new FontFace(n,await f.arrayBuffer());await ff.load();document.fonts.add(ff);addF('★ '+f.name.replace(/\.\w+$/,''),n+'|400');$('#fo').value=n+'|400'}draw();toast('ফন্ট যোগ হয়েছে ✓')};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.al=b.dataset.a;draw()});
+document.querySelectorAll('#ti,#br,#fs,#co,#fo,#sz,#ef,#dt').forEach(e=>e.oninput=draw);
+$('#dl').onclick=()=>{const a=document.createElement('a');a.download='photocardx.png';a.href=cv.toDataURL('image/png');a.click()};
+$('#cc').onclick=()=>cv.toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('ইমেজ কপি হয়েছে ✓')}catch{toast('কপি সাপোর্ট নেই — ডাউনলোড করুন')}});
+async function ai(system,messages){const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system,messages})});const d=await r.json();if(!d.text)throw 0;return d.text}
+const bx=(h,t)=>{const e=document.createElement('div');e.className='sb';const hh=document.createElement('b');hh.textContent=h;const p=document.createElement('p');p.textContent=t;const k=document.createElement('button');k.className='bt';k.textContent='কপি';k.onclick=()=>{navigator.clipboard.writeText(t);toast('কপি হয়েছে ✓')};e.append(hh,p,k);return e};
+$('#sg').onclick=async()=>{const tp=($('#tp2').value||$('#ti').value).trim();if(!tp)return toast('টপিক লিখুন');const b=$('#sg');b.classList.add('ld');let d;
+ try{const t=await ai('Reply ONLY valid JSON, no markdown: {"facebook":"","twitter":"(max 270 chars)","instagram":"","hashtags":["10 relevant Bangla/English tags each starting with #"],"viral":["8 trending viral tags each starting with #"]}. Write posts in Bangla, tone suited to each platform, with emojis and a call to action.',[{role:'user',text:'Topic/news: '+tp}]);d=JSON.parse(t.replace(/```json|```/g,'').trim())}
+ catch{const w=[...new Set(tp.split(/\s+/).filter(x=>x.length>3))].slice(0,8);d={facebook:'📢 '+tp+'\n\nআপনার মতামত কমেন্টে জানান 👇',twitter:('🔥 '+tp).slice(0,270),instagram:'✨ '+tp+'\n\n❤️ লাইক • 💬 কমেন্ট • 📤 শেয়ার',hashtags:w.map(x=>'#'+x.replace(/[^\p{L}\p{N}]/gu,'')),viral:['#Viral','#Trending','#ব্রেকিংনিউজ','#বাংলাদেশ','#খবর','#FYP','#Explore','#Bangla']};toast('AI সংযুক্ত নয় — সাধারণ মোডে তৈরি')}
+ $('#so').replaceChildren(bx('📘 Facebook',d.facebook),bx('🐦 Twitter / X',d.twitter),bx('📸 Instagram',d.instagram),bx('# হ্যাশট্যাগ',d.hashtags.join(' ')),bx('🔥 ভাইরাল হ্যাশট্যাগ',d.viral.join(' ')));b.classList.remove('ld')};
+const HS=[];
+function add(r,t){const e=document.createElement('div');e.className='m '+r;e.textContent=t;$('#cm').append(e);$('#cm').scrollTop=1e9}
+async function send(){const v=$('#ci').value.trim();if(!v)return;$('#ci').value='';add('u',v);HS.push({role:'user',text:v});
+ try{const t=await ai('',HS);HS.push({role:'ai',text:t});add('a',t)}catch{add('a','AI এখনো সংযুক্ত নয়। Vercel-এ GEMINI_API_KEY সেট করে Redeploy করুন।')}}
+$('#cs').onclick=send;$('#ci').onkeydown=e=>e.key=='Enter'&&send();
+$('#cf').onclick=()=>$('#cp').classList.toggle('open');
+$('#lg').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{S.lg=i;draw()};i.src=URL.createObjectURL(f)};
+const bn='০১২৩৪৫৬৭৮৯';
+document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>document.querySelectorAll('.tl').forEach(e=>e.hidden=e.id!='t-'+b.dataset.t));
+$('#qb').onclick=()=>{const t=$('#qi').value.trim()||$('#u').value.trim();if(!t)return toast('লেখা দিন');typeof QRCode=='undefined'?toast('QR লাইব্রেরি লোড হয়নি'):QRCode.toCanvas($('#qc'),t,{width:300,margin:2})};
+$('#iq').oninput=e=>$('#qv').textContent=e.target.value;
+$('#ib').onclick=()=>{const f=$('#ii').files[0];if(!f)return toast('ছবি দিন');const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);c.toBlob(b=>{$('#ip').textContent=`${f.size/1024|0} KB → ${b.size/1024|0} KB`;const a=document.createElement('a');a.download='photocardx-min.'+$('#if').value.split('/')[1].replace('jpeg','jpg');a.href=URL.createObjectURL(b);a.click()},$('#if').value,$('#iq').value/100)};i.src=URL.createObjectURL(f)};
+$('#n1').onclick=()=>$('#no').textContent=$('#ni').value.replace(/[০-৯]/g,d=>bn.indexOf(d));
+$('#n2').onclick=()=>$('#no').textContent=$('#ni').value.replace(/\d/g,d=>bn[d]);
+$('#n3').onclick=()=>$('#no').textContent=new Date().toLocaleDateString('bn-BD',{dateStyle:'full'});
+$('#ci2').oninput=e=>{const t=e.target.value,n=[...t].length;$('#co2').textContent=`অক্ষর ${n} • শব্দ ${t.trim()?t.trim().split(/\s+/).length:0} • Twitter ${n}/280 • Instagram ${n}/2200`};
+draw();
+</script></body></html>
